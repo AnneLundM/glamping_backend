@@ -1,27 +1,5 @@
 [
   {
-    "id": "6926fb03bb43dafb6486f8e5",
-    "title": "Weekendtur",
-    "teaser": "Tag væk en weekend, med én du holder af",
-    "description": "Trænger du og én du holder af til en velfortjent pause fra hverdagens travlhed? Vores weekendglampingophold er den perfekte måde at forynge krop og sind på, mens I nyder det bedste fra både naturen og luksuriøs indkvartering. Vi tilbyder den perfekte kombination af udendørs eventyr og bekvemmeligheder. Du vil bo i rummelige og smukt indrettede telte, udstyret med komfortable senge og alle nødvendige faciliteter. Omgivet af den storslåede natur vil du føle dig i ét med omgivelserne, samtidig med at du nyder komforten ved hjemmet.",
-    "numberOfPersons": "2",
-    "discountInPercent": 20,
-    "price": 4200,
-    "includes": [
-      "Morgenmad",
-      "Frokost",
-      "Aftensmad",
-      "Adgang til cykler",
-      "2 Kanobilletter",
-      "Optændingsbrikker til bål",
-      "Snobrødsdej",
-      "Godteposer til børnene"
-    ],
-    "image": "https://medieskolerne.ams3.cdn.digitaloceanspaces.com/glamping/stays/seed_weekend.jpg",
-    "created": "2025-11-26T13:05:05.868Z",
-    "__v": 0
-  },
-  {
     "id": "6926fb03bb43dafb6486f8e7",
     "title": "Romantisk Getaway",
     "teaser": "Skab uforglemmelige minder med et romantisk glampingophold i naturskønne omgivelser.",

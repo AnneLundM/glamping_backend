@@ -1,9 +1,9 @@
 const express = require("express");
 
-// FORKLAR: Hvad er en express.Router(), og hvorfor laver vi en?
+// En Router samler ruterne for activities for sig, så server.js holdes ren.
 const router = express.Router();
 
-// FORKLAR: Hvad sker der her? Hvor kommer disse funktioner fra?
+// Henter handler-funktionerne, der indeholder logikken for hver rute.
 const {
   getAllActivities,
   getActivityById,
@@ -12,9 +12,9 @@ const {
   deleteActivity,
 } = require("../handlers/activityHandler");
 
-// FORKLAR: Hvad er forskellen på get, post, put og delete?
+// HTTP-metoderne: GET henter, POST opretter, PUT opdaterer, DELETE sletter.
 router.get("/activities", getAllActivities);
-// FORKLAR: Hvad betyder ":id" i adressen herunder?
+// ":id" er en dynamisk parameter, der læses via req.params.id.
 router.get("/activity/:id", getActivityById);
 router.post("/activity", createActivity);
 router.put("/activity/:id", updateActivity);

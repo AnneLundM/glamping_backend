@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
 
-// FORKLAR: Hvad er et "schema", og hvad bruger vi det til?
+// Et schema beskriver, hvordan et dokument ser ud: felter og deres typer.
 const activitySchema = new mongoose.Schema(
     {
-        // FORKLAR: Hvad betyder det, at hvert felt har en type (fx String)?
+        // Hvert felt har en type, der bestemmer, hvilken slags data det må indeholde.
         title: String,
         description: String,
         date: String,
@@ -11,10 +11,10 @@ const activitySchema = new mongoose.Schema(
         image: String,
     },
     {
-        // FORKLAR: Hvad gør "timestamps: true"?
+        // timestamps tilføjer automatisk createdAt og updatedAt.
         timestamps: true,
     }
 );
 
-// FORKLAR: Hvad laver mongoose.model(), og hvorfor eksporterer vi den?
+// Laver modellen ud fra schemaet og eksporterer den, så handleren kan bruge den.
 module.exports = mongoose.model("Activity", activitySchema);

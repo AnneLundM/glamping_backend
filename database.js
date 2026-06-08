@@ -1,16 +1,16 @@
-// FORKLAR: Hvad er mongoose, og hvorfor bruger vi det?
+// Mongoose gør det nemmere at arbejde med MongoDB fra Node.js.
 const mongoose = require("mongoose")
 
 async function connectDatabase() {
     try {
-        // FORKLAR: Hvad gør mongoose.connect(), og hvorfor står der "await" foran?
+        // Opretter forbindelsen til databasen via adressen i MONGODB_URI.
         await mongoose.connect(process.env.MONGODB_URI);
         console.log("Forbundet til MongoDB!")
     } catch (error) {
-        // FORKLAR: Hvad er en try/catch, og hvad sker der her, hvis forbindelsen fejler?
+        // try/catch fanger fejl, så programmet ikke crasher, hvis forbindelsen fejler.
         console.error("Kunne ikke oprette forbindelse til MongoDB..", error.message)
     }
 }
 
-// FORKLAR: Hvorfor skal vi "module.exports" funktionen?
+// Eksporterer funktionen, så server.js kan kalde den.
 module.exports = connectDatabase

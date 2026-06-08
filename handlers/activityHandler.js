@@ -1,36 +1,36 @@
-// FORKLAR: Hvorfor importerer vi Activity-modellen her?
+// Importerer Activity-modellen, så vi kan læse og skrive i databasen.
 const Activity = require('../models/Activity')
 
 async function getAllActivities(req, res) {
-    // FORKLAR: Hvad gør Activity.find(), og hvorfor står der "await" foran?
+    // Henter alle aktiviteter fra databasen. await venter på svaret.
     const activities = await Activity.find();
-    // FORKLAR: Hvad gør res.json()?
+    // Sender aktiviteterne tilbage til klienten som JSON.
     res.json(activities);
 }
 
 async function getActivityById(req, res) {
-    // FORKLAR: Hvad er req.params, og hvad henter vi ud her?
+    // Henter id'et fra adressen (/activity/:id).
     const id = req.params.id;
 
     try {
-        // FORKLAR: Hvad gør Activity.findById()?
+        // Finder den ene aktivitet med det id.
         const activity = await Activity.findById(id);
 
-        // FORKLAR: Hvad tjekker vi her, og hvad betyder status 404?
+        // Findes den ikke, svarer vi med 404 (Not Found).
         if (!activity) {
             return res.status(404).json({ error: "Aktiviteten blev ikke fundet" });
         }
 
-        // FORKLAR: Hvad sender vi tilbage, hvis aktiviteten blev fundet?
+        // Sender den fundne aktivitet tilbage.
         res.json(activity);
     } catch (error) {
-        // FORKLAR: Hvornår havner vi i catch, og hvad betyder status 400?
+        // Ugyldigt id-format ender her. 400 = Bad Request.
         res.status(400).json({ error: "Ugyldigt id" });
     }
 }
 
 async function createActivity(req, res) {
-    // FORKLAR: Hvad gør Activity.create(), og hvor kommer req.body fra?
+    // Opretter en ny aktivitet ud fra de data, klienten sendte i req.body.
     const newActivity = await Activity.create({
         title: req.body.title,
         description: req.body.description,
@@ -39,16 +39,16 @@ async function createActivity(req, res) {
         image: req.body.image,
     });
 
-    // FORKLAR: Hvad betyder status 201?
+    // 201 = Created.
     res.status(201).json(newActivity);
 }
 
 async function updateActivity(req, res) {
-    // FORKLAR: Hvorfor har vi brug for id'et her?
+    // Id'et fortæller, hvilken aktivitet der skal opdateres.
     const id = req.params.id;
 
     try {
-        // FORKLAR: Hvad gør findByIdAndUpdate(), og hvad betyder { new: true }?
+        // Opdaterer aktiviteten. { new: true } giver det opdaterede dokument retur.
         const updatedActivity = await Activity.findByIdAndUpdate(
             id,
             {
@@ -61,12 +61,12 @@ async function updateActivity(req, res) {
             { new: true }
         );
 
-        // FORKLAR: Hvad sker der her, hvis der ikke findes en aktivitet med det id?
+        // Findes aktiviteten ikke, svarer vi med 404.
         if (!updatedActivity) {
             return res.status(404).json({ error: "Aktiviteten blev ikke fundet" });
         }
 
-        // FORKLAR: Hvad sender vi tilbage til sidst?
+        // Sender den opdaterede aktivitet tilbage.
         res.json(updatedActivity);
     } catch (error) {
         res.status(400).json({ error: "Ugyldigt id" });
@@ -74,26 +74,26 @@ async function updateActivity(req, res) {
 }
 
 async function deleteActivity(req, res) {
-    // FORKLAR: Hvorfor har vi brug for id'et her?
+    // Id'et fortæller, hvilken aktivitet der skal slettes.
     const id = req.params.id;
 
     try {
-        // FORKLAR: Hvad gør findByIdAndDelete()?
+        // Finder og sletter aktiviteten med det id.
         const deletedActivity = await Activity.findByIdAndDelete(id);
 
-        // FORKLAR: Hvad sker der her, hvis der ikke findes en aktivitet med det id?
+        // Findes aktiviteten ikke, svarer vi med 404.
         if (!deletedActivity) {
             return res.status(404).json({ error: "Aktiviteten blev ikke fundet" });
         }
 
-        // FORKLAR: Hvad sender vi tilbage, når aktiviteten er slettet?
+        // Sender det slettede dokument tilbage.
         res.json(deletedActivity);
     } catch (error) {
         res.status(400).json({ error: "Ugyldigt id" });
     }
 }
 
-// FORKLAR: Hvorfor eksporterer vi alle funktionerne her?
+// Eksporterer funktionerne, så routes-filen kan bruge dem.
 module.exports = {
     getAllActivities,
     getActivityById,
